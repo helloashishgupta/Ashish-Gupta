@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name — Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2B1B17;
+    --ivory:#FFF8F0;
+    --rose:#C97B63;
+    --sage:#8A9A7E;
+    --sand:#D4A373;
+    --taupe:#6B5B52;
+    --ivory-soft:#FBF3E8;
+    --line: rgba(43,27,23,0.12);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.serif{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+
+  .eyebrow{
+    font-family:'Work Sans', sans-serif;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--rose);
+    font-weight:600;
+  }
+
+  a{color:inherit; text-decoration:none;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1.4rem 6%;
+    z-index:100;
+    mix-blend-mode:normal;
+    transition:background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+  }
+  nav.scrolled{
+    background:rgba(255,248,240,0.88);
+    backdrop-filter:blur(10px);
+    padding:0.9rem 6%;
+    box-shadow:0 1px 0 var(--line);
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-size:1.25rem;
+    font-weight:500;
+    letter-spacing:0.01em;
+  }
+  .nav-links{display:flex; gap:2.4rem; font-size:0.85rem; letter-spacing:0.02em;}
+  .nav-links a{position:relative; padding-bottom:4px;}
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--rose); transition:width 0.3s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    border:1px solid var(--ink); padding:0.55rem 1.3rem; border-radius:999px;
+    font-size:0.82rem; transition:all 0.3s ease;
+  }
+  .nav-cta:hover{background:var(--ink); color:var(--ivory);}
+  .menu-toggle{display:none; font-size:1.6rem; cursor:pointer; background:none; border:none; color:var(--ink);}
+
+  @media (max-width:880px){
+    .nav-links{
+      position:fixed; top:0; right:-100%; height:100vh; width:78%;
+      background:var(--ivory-soft); flex-direction:column; justify-content:center;
+      align-items:flex-start; gap:2rem; padding:0 2.5rem; transition:right 0.4s ease;
+      box-shadow:-4px 0 24px rgba(0,0,0,0.08);
+    }
+    .nav-links.open{right:0;}
+    .nav-links a{font-size:1.3rem;}
+    .nav-cta{display:none;}
+    .menu-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:0 6%;
+    position:relative;
+    background:
+      radial-gradient(ellipse 80% 60% at 75% 20%, rgba(212,163,115,0.35), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 15% 85%, rgba(138,154,126,0.18), transparent 60%),
+      var(--ivory);
+  }
+
+  .hero-grain{
+    position:absolute; inset:0; pointer-events:none; opacity:0.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  .hero-top{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-top:5rem; gap:2rem; flex-wrap:wrap;
+  }
+
+  .hero h1{
+    font-size:clamp(3rem, 8vw, 6.4rem);
+    line-height:0.96;
+    max-width:14ch;
+    opacity:0;
+    transform:translateY(24px);
+    filter:blur(6px) saturate(0.7);
+    animation:develop 1.3s 0.15s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--rose); font-weight:400;
+  }
+
+  @keyframes develop{
+    to{opacity:1; transform:translateY(0); filter:blur(0) saturate(1);}
+  }
+
+  .hero-meta{
+    text-align:right; max-width:240px; font-size:0.95rem; color:var(--taupe);
+    opacity:0; animation:fadeUp 1s 0.6s ease forwards;
+  }
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);} }
+
+  .hero-sub{
+    margin-top:2.4rem; font-size:1.1rem; color:var(--taupe); max-width:46ch;
+    opacity:0; animation:fadeUp 1s 0.8s ease forwards;
+  }
+
+  .hero-actions{
+    margin-top:2.6rem; display:flex; gap:1rem; flex-wrap:wrap;
+    opacity:0; animation:fadeUp 1s 1s ease forwards;
+  }
+
+  .btn-primary, .btn-secondary{
+    padding:0.95rem 2.1rem; border-radius:999px; font-size:0.92rem;
+    display:inline-flex; align-items:center; gap:0.5rem; transition:all 0.3s ease;
+    cursor:pointer; border:none; font-family:'Work Sans',sans-serif;
+  }
+  .btn-primary{background:var(--rose); color:var(--ivory);}
+  .btn-primary:hover{background:var(--ink); transform:translateY(-2px);}
+  .btn-secondary{border:1px solid var(--line); color:var(--ink);}
+  .btn-secondary:hover{border-color:var(--ink); transform:translateY(-2px);}
+
+  .scroll-cue{
+    position:absolute; bottom:2.4rem; left:6%; font-size:0.78rem;
+    color:var(--taupe); letter-spacing:0.1em; text-transform:uppercase;
+    display:flex; align-items:center; gap:0.6rem;
+  }
+  .scroll-cue::after{
+    content:''; width:1px; height:34px; background:var(--taupe);
+    animation:scrollLine 1.8s ease-in-out infinite;
+    transform-origin:top;
+  }
+  @keyframes scrollLine{ 0%,100%{transform:scaleY(0.4);} 50%{transform:scaleY(1);} }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:7rem 6%;}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:3.4rem; gap:2rem; flex-wrap:wrap;
+  }
+  .section-head h2{font-size:clamp(2.1rem, 4vw, 3rem);}
+  .section-head p{color:var(--taupe); max-width:34ch; font-size:0.98rem;}
+
+  /* ---------- MOMENT SELECTOR (signature element) ---------- */
+  .moments{background:var(--ivory-soft);}
+  .moments-stage{
+    position:relative; height:min(64vh, 560px); border-radius:18px;
+    overflow:hidden; margin-bottom:2.2rem;
+    background:var(--ink);
+  }
+  .moment-frame{
+    position:absolute; inset:0; opacity:0; transition:opacity 0.6s ease;
+    display:flex; align-items:flex-end; padding:2.6rem;
+  }
+  .moment-frame.active{opacity:1;}
+  .moment-frame .frame-bg{
+    position:absolute; inset:0; z-index:0;
+  }
+  .moment-frame .frame-content{position:relative; z-index:2; color:var(--ivory);}
+  .moment-frame .frame-content .eyebrow{color:var(--sand);}
+  .moment-frame .frame-content h3{font-size:clamp(1.6rem,3vw,2.4rem); margin-top:0.4rem;}
+  .moment-frame .frame-content p{margin-top:0.6rem; max-width:40ch; opacity:0.85; font-size:0.95rem;}
+
+  .frame-bg::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(43,27,23,0) 30%, rgba(43,27,23,0.75) 100%);
+  }
+
+  .m-solo .frame-bg{background:linear-gradient(135deg,#D9A98C,#9C6B53 60%,#5B3D33);}
+  .m-couple .frame-bg{background:linear-gradient(135deg,#E8B7A0,#C97B63 55%,#7A4A3B);}
+  .m-postwed .frame-bg{background:linear-gradient(135deg,#CBB68C,#A98256 55%,#5E4530);}
+  .m-prewed .frame-bg{background:linear-gradient(135deg,#A9B79A,#7E8E6E 55%,#48543E);}
+
+  .moments-tabs{display:flex; gap:0.7rem; flex-wrap:wrap;}
+  .moment-tab{
+    flex:1; min-width:140px; padding:1rem 1.2rem; border-radius:12px;
+    border:1px solid var(--line); background:transparent; cursor:pointer;
+    text-align:left; transition:all 0.3s ease; font-family:'Work Sans',sans-serif;
+  }
+  .moment-tab .eyebrow{display:block; margin-bottom:0.3rem; color:var(--taupe); transition:color .3s;}
+  .moment-tab strong{font-family:'Fraunces',serif; font-weight:500; font-size:1.05rem;}
+  .moment-tab.active{border-color:var(--rose); background:rgba(201,123,99,0.08);}
+  .moment-tab.active .eyebrow{color:var(--rose);}
+  .moment-tab:hover{border-color:var(--sand);}
+
+  @media (max-width:700px){
+    .moments-stage{height:62vh;}
+    .moments-tabs{flex-direction:column;}
+  }
+
+  /* ---------- GALLERY ---------- */
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1.1rem;
+  }
+  .gallery-grid .g-item{
+    border-radius:14px; aspect-ratio:4/5; position:relative; overflow:hidden;
+    background:linear-gradient(160deg, var(--sand), var(--rose));
+    display:flex; align-items:center; justify-content:center;
+    color:rgba(255,248,240,0.85); font-size:0.8rem; letter-spacing:0.05em;
+    text-align:center; padding:1rem;
+  }
+  .gallery-grid .g-item:nth-child(2n){background:linear-gradient(160deg, var(--sage), #5F6E52);}
+  .gallery-grid .g-item:nth-child(3n){background:linear-gradient(160deg, #BFA079, var(--taupe));}
+  .gallery-grid .g-item.tall{grid-row:span 2;}
+  .g-item span{position:relative; z-index:2; opacity:0.9;}
+  .g-item::before{
+    content:''; position:absolute; inset:0; opacity:0.18;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  @media (max-width:780px){
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .gallery-grid .g-item.tall{grid-row:span 1;}
+  }
+
+  .gallery-note{
+    margin-top:1.6rem; text-align:center; font-size:0.88rem; color:var(--taupe);
+    border:1px dashed var(--line); padding:1rem; border-radius:12px;
+  }
+
+  /* ---------- PACKAGES ---------- */
+  .packages{background:var(--ivory-soft);}
+  .pkg-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:1.2rem;}
+  .pkg-card{
+    background:var(--ivory); border:1px solid var(--line); border-radius:16px;
+    padding:2rem 1.6rem; display:flex; flex-direction:column; gap:1rem;
+    transition:transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .pkg-card:hover{transform:translateY(-6px); box-shadow:0 18px 40px rgba(43,27,23,0.08);}
+  .pkg-card.featured{border-color:var(--rose); position:relative;}
+  .pkg-card.featured::before{
+    content:'Most booked'; position:absolute; top:-12px; left:1.6rem;
+    background:var(--rose); color:var(--ivory); font-size:0.68rem;
+    letter-spacing:0.08em; text-transform:uppercase; padding:0.3rem 0.7rem;
+    border-radius:999px;
+  }
+  .pkg-card h3{font-size:1.3rem; margin-top:0.2rem;}
+  .pkg-card .price{font-family:'Fraunces',serif; font-size:1.7rem; color:var(--rose);}
+  .pkg-card .price span{font-size:0.85rem; color:var(--taupe); font-family:'Work Sans',sans-serif;}
+  .pkg-card ul{list-style:none; font-size:0.88rem; color:var(--taupe); display:flex; flex-direction:column; gap:0.55rem;}
+  .pkg-card ul li{padding-left:1.2rem; position:relative;}
+  .pkg-card ul li::before{content:'—'; position:absolute; left:0; color:var(--sand);}
+  .pkg-card a{
+    margin-top:auto; text-align:center; padding:0.75rem; border-radius:999px;
+    border:1px solid var(--ink); font-size:0.85rem; transition:all 0.3s ease;
+  }
+  .pkg-card a:hover{background:var(--ink); color:var(--ivory);}
+  .pkg-card.featured a{background:var(--rose); border-color:var(--rose); color:var(--ivory);}
+  .pkg-card.featured a:hover{background:var(--ink); border-color:var(--ink);}
+
+  @media (max-width:980px){.pkg-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.pkg-grid{grid-template-columns:1fr;}}
+
+  /* ---------- PROCESS ---------- */
+  .process-list{display:flex; flex-direction:column;}
+  .process-item{
+    display:grid; grid-template-columns:80px 1fr; gap:1.6rem;
+    padding:2rem 0; border-bottom:1px solid var(--line); align-items:start;
+  }
+  .process-item:first-child{border-top:1px solid var(--line);}
+  .process-num{font-family:'Fraunces',serif; font-size:1.3rem; color:var(--sand);}
+  .process-item h3{font-size:1.25rem; margin-bottom:0.4rem;}
+  .process-item p{color:var(--taupe); font-size:0.95rem; max-width:62ch;}
+
+  /* ---------- TESTIMONIAL ---------- */
+  .testimonial{
+    background:var(--ink); color:var(--ivory); border-radius:24px;
+    padding:4rem 6%; text-align:center; margin:0 6%; width:auto;
+  }
+  .testimonial blockquote{
+    font-family:'Fraunces',serif; font-size:clamp(1.4rem,3vw,2.1rem);
+    font-weight:400; font-style:italic; max-width:46ch; margin:0 auto 1.6rem;
+    line-height:1.4;
+  }
+  .testimonial cite{font-size:0.85rem; opacity:0.7; font-style:normal; letter-spacing:0.04em;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start;}
+  .contact h2{font-size:clamp(2.2rem,5vw,3.4rem); margin-bottom:1rem;}
+  .contact > div:first-child p{color:var(--taupe); max-width:38ch; margin-bottom:2rem;}
+  .contact-links{display:flex; flex-direction:column; gap:1rem;}
+  .contact-links a{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1rem 0; border-bottom:1px solid var(--line); font-size:1.05rem;
+    transition:color 0.3s ease, padding-left 0.3s ease;
+  }
+  .contact-links a:hover{color:var(--rose); padding-left:0.4rem;}
+
+  form{display:flex; flex-direction:column; gap:1.1rem;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:1.1rem;}
+  input, select, textarea{
+    background:transparent; border:none; border-bottom:1px solid var(--line);
+    padding:0.7rem 0.1rem; font-family:'Work Sans',sans-serif; font-size:0.95rem;
+    color:var(--ink); outline:none; transition:border-color 0.3s ease;
+  }
+  input:focus, select:focus, textarea:focus{border-color:var(--rose);}
+  label{font-size:0.75rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--taupe); margin-bottom:0.3rem; display:block;}
+  textarea{resize:vertical; min-height:90px;}
+  .form-submit{
+    margin-top:0.6rem; align-self:flex-start; padding:0.95rem 2.2rem;
+    border-radius:999px; background:var(--rose); color:var(--ivory); border:none;
+    font-size:0.92rem; cursor:pointer; transition:all 0.3s ease;
+  }
+  .form-submit:hover{background:var(--ink); transform:translateY(-2px);}
+
+  @media (max-width:780px){
+    .contact{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:2.4rem 6%; display:flex; justify-content:space-between;
+    align-items:center; border-top:1px solid var(--line); font-size:0.82rem;
+    color:var(--taupe); flex-wrap:wrap; gap:1rem;
+  }
+
+  /* ---------- REVEAL ON SCROLL ---------- */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity 0.8s ease, transform 0.8s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- EDIT NOTE BANNER ---------- */
+  .edit-banner{
+    background:var(--sage); color:var(--ivory); text-align:center;
+    font-size:0.82rem; padding:0.6rem 1rem; letter-spacing:0.02em;
+  }
+  .edit-banner strong{font-weight:600;}
+</style>
+</head>
+<body>
+
+<div class="edit-banner">📸 <strong>Placeholder mode</strong> — soft color blocks stand in for your real photos/reels. Swap them in and this becomes your live site.</div>
+
+<nav id="nav">
+  <div class="logo">Your Name</div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  <div class="nav-links" id="navLinks">
+    <a href="#moments">Shoots</a>
+    <a href="#gallery">Work</a>
+    <a href="#packages">Pricing</a>
+    <a href="#process">Process</a>
+    <a href="#contact" class="nav-cta">Book a shoot</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-grain"></div>
+  <div class="hero-top">
+    <h1>Real moments,<br><em>softly</em> held.</h1>
+    <div class="hero-meta">Solo · Couple · Pre-wedding · Post-wedding<br>Shot on iPhone, Bengaluru</div>
+  </div>
+  <p class="hero-sub">I photograph people the way they actually feel in front of someone they love — not posed, just present. Every frame and reel shot on iPhone, edited to feel warm, honest, and yours.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Book your shoot →</a>
+    <a href="#gallery" class="btn-secondary">See the work</a>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</header>
+
+<section id="moments" class="moments reveal">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">What I shoot</span>
+      <h2>Four kinds of moments</h2>
+    </div>
+    <p>Pick a type below to see the mood — every shoot is tailored, but these are where most clients start.</p>
+  </div>
+
+  <div class="moments-stage">
+    <div class="moment-frame m-solo active" data-frame="solo">
+      <div class="frame-bg"></div>
+      <div class="frame-content">
+        <span class="eyebrow">Solo</span>
+        <h3>Portraits that feel like you, not a pose</h3>
+        <p>For birthdays, personal milestones, or just wanting photos that actually look like you on a good day.</p>
+      </div>
+    </div>
+    <div class="moment-frame m-couple" data-frame="couple">
+      <div class="frame-bg"></div>
+      <div class="frame-content">
+        <span class="eyebrow">Couple</span>
+        <h3>The in-between moments, not just the posed ones</h3>
+        <p>Walking, laughing, the seconds between "smile" and the actual photo — that's usually the best one.</p>
+      </div>
+    </div>
+    <div class="moment-frame m-prewed" data-frame="prewed">
+      <div class="frame-bg"></div>
+      <div class="frame-content">
+        <span class="eyebrow">Pre-wedding</span>
+        <h3>Your story before the big day</h3>
+        <p>A relaxed shoot to capture this chapter — at a location that means something, not a generic studio backdrop.</p>
+      </div>
+    </div>
+    <div class="moment-frame m-postwed" data-frame="postwed">
+      <div class="frame-bg"></div>
+      <div class="frame-content">
+        <span class="eyebrow">Post-wedding</span>
+        <h3>A second shoot, just for the two of you</h3>
+        <p>No wedding-day chaos — just you both, dressed up again, with time to actually enjoy being photographed.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="moments-tabs">
+    <button class="moment-tab active" data-tab="solo"><span class="eyebrow">01</span><strong>Solo Shoot</strong></button>
+    <button class="moment-tab" data-tab="couple"><span class="eyebrow">02</span><strong>Couple</strong></button>
+    <button class="moment-tab" data-tab="prewed"><span class="eyebrow">03</span><strong>Pre-Wedding</strong></button>
+    <button class="moment-tab" data-tab="postwed"><span class="eyebrow">04</span><strong>Post-Wedding</strong></button>
+  </div>
+</section>
+
+<section id="gallery" class="reveal">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Selected work</span>
+      <h2>A few favorites</h2>
+    </div>
+    <p>This grid is laid out and ready — replace each block with your actual shots and reels.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-item tall"><span>Your photo here<br>(portrait)</span></div>
+    <div class="g-item"><span>Your photo here</span></div>
+    <div class="g-item"><span>Your photo here</span></div>
+    <div class="g-item"><span>Your photo here</span></div>
+    <div class="g-item tall"><span>Your photo here<br>(portrait)</span></div>
+    <div class="g-item"><span>Your photo here</span></div>
+    <div class="g-item"><span>Your reel here<br>▷ video</span></div>
+    <div class="g-item"><span>Your photo here</span></div>
+    <div class="g-item"><span>Your photo here</span></div>
+  </div>
+  <div class="gallery-note">Tip: lead with your strongest reel, then mix in 6–8 of your best edited photos. Real couples, real light — no stock setups.</div>
+</section>
+
+<section id="packages" class="packages reveal">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Pricing</span>
+      <h2>Simple packages</h2>
+    </div>
+    <p>Flat pricing, no hourly confusion. Edit these numbers once you've decided your rates.</p>
+  </div>
+  <div class="pkg-grid">
+    <div class="pkg-card">
+      <span class="eyebrow">Solo</span>
+      <h3>Solo Shoot</h3>
+      <div class="price">₹2,999 <span>/ session</span></div>
+      <ul>
+        <li>45-minute session</li>
+        <li>1 location</li>
+        <li>15 edited photos</li>
+        <li>Online gallery, 7-day delivery</li>
+      </ul>
+      <a href="#contact">Enquire</a>
+    </div>
+    <div class="pkg-card featured">
+      <span class="eyebrow">Couple</span>
+      <h3>Couple Session</h3>
+      <div class="price">₹4,999 <span>/ session</span></div>
+      <ul>
+        <li>60-minute session</li>
+        <li>1–2 locations</li>
+        <li>25 edited photos</li>
+        <li>1 edited reel for Instagram</li>
+        <li>5-day delivery</li>
+      </ul>
+      <a href="#contact">Enquire</a>
+    </div>
+    <div class="pkg-card">
+      <span class="eyebrow">Pre-wedding</span>
+      <h3>Pre-Wedding</h3>
+      <div class="price">₹8,999 <span>/ shoot</span></div>
+      <ul>
+        <li>2–3 hour shoot</li>
+        <li>2 locations or 2 outfit changes</li>
+        <li>40+ edited photos</li>
+        <li>2 edited reels</li>
+        <li>Priority delivery</li>
+      </ul>
+      <a href="#contact">Enquire</a>
+    </div>
+    <div class="pkg-card">
+      <span class="eyebrow">Post-wedding</span>
+      <h3>Post-Wedding</h3>
+      <div class="price">₹7,999 <span>/ shoot</span></div>
+      <ul>
+        <li>2 hour shoot</li>
+        <li>1–2 locations</li>
+        <li>30+ edited photos</li>
+        <li>1 edited reel</li>
+        <li>5-day delivery</li>
+      </ul>
+      <a href="#contact">Enquire</a>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="reveal">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">How it works</span>
+      <h2>Booking is simple</h2>
+    </div>
+  </div>
+  <div class="process-list">
+    <div class="process-item">
+      <div class="process-num">01</div>
+      <div>
+        <h3>Message me your date &amp; idea</h3>
+        <p>Tell me what kind of shoot you want and roughly when — I'll confirm availability within a day.</p>
+      </div>
+    </div>
+    <div class="process-item">
+      <div class="process-num">02</div>
+      <div>
+        <h3>We pick a location together</h3>
+        <p>I'll suggest 2–3 spots in Bengaluru based on the light and mood you want, or we use your own choice.</p>
+      </div>
+    </div>
+    <div class="process-item">
+      <div class="process-num">03</div>
+      <div>
+        <h3>Shoot day — relaxed, guided posing</h3>
+        <p>No stiff posing. I'll guide you into natural movement and candid moments, iPhone in hand, no big crew.</p>
+      </div>
+    </div>
+    <div class="process-item">
+      <div class="process-num">04</div>
+      <div>
+        <h3>Edited gallery delivered</h3>
+        <p>You get a private online gallery with all edited photos and reels, ready to download and share.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="testimonial">
+    <blockquote>"Placeholder quote — swap this for a real review once you've shot your first few clients. Even a one-line WhatsApp message from a happy couple works perfectly here."</blockquote>
+    <cite>— Client name, Shoot type</cite>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <div class="contact">
+    <div>
+      <span class="eyebrow">Get in touch</span>
+      <h2>Let's plan your shoot</h2>
+      <p>Based in Bengaluru, open to travel. Reply within 24 hours.</p>
+      <div class="contact-links">
+        <a href="#">Instagram ↗</a>
+        <a href="#">WhatsApp ↗</a>
+        <a href="mailto:hello@example.com">hello@example.com ↗</a>
+      </div>
+    </div>
+    <form onsubmit="event.preventDefault(); alert('This is a placeholder form — connect it to WhatsApp, email, or a form service like Tally/Formspree to actually receive messages.');">
+      <div class="form-row">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Your name" required>
+        </div>
+        <div>
+          <label for="phone">WhatsApp / Phone</label>
+          <input id="phone" type="tel" placeholder="+91 ">
+        </div>
+      </div>
+      <div>
+        <label for="type">Shoot type</label>
+        <select id="type">
+          <option>Solo Shoot</option>
+          <option>Couple Session</option>
+          <option>Pre-Wedding</option>
+          <option>Post-Wedding</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div>
+        <label for="date">Preferred date</label>
+        <input id="date" type="text" placeholder="e.g. mid-August, or flexible">
+      </div>
+      <div>
+        <label for="msg">Tell me a bit about what you have in mind</label>
+        <textarea id="msg" placeholder="Location, vibe, anything you want me to know..."></textarea>
+      </div>
+      <button class="form-submit" type="submit">Send enquiry</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Your Name Photography — Bengaluru</span>
+  <span>Built with care, shot on iPhone 📷</span>
+</footer>
+
+<script>
+  // Nav scroll state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Moment tabs
+  const tabs = document.querySelectorAll('.moment-tab');
+  const frames = document.querySelectorAll('.moment-frame');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      tabs.forEach(t => t.classList.toggle('active', t === tab));
+      frames.forEach(f => f.classList.toggle('active', f.dataset.frame === target));
+    });
+  });
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
